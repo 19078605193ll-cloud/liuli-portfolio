@@ -1,0 +1,9 @@
+.vercel
+
+# Local deployment copies, test captures, and transient logs
+.netlify-deploy/
+.netlify-deploy-latest/
+.playwright-mcp/
+rendered_report/
+report_assets/
+.vercel-deploy.log

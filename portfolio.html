@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>刘丽 · 个人作品集</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --bg:      #fbfbfb;
+    --paper:   #f2f2f2;
+    --surface: #ffffff;
+    --fg:      #111111;
+    --muted:   #666666;
+    --border:  #d9d9d9;
+    --hair:    #c7c7c7;
+    --shadow-card: 0 1px 0 rgba(255,255,255,.9) inset, 0 28px 50px -32px rgba(17,17,17,.35);
+
+    --font-display: 'Iowan Old Style','Charter','Source Serif Pro',Georgia,'Songti SC','STSong',serif;
+    --font-body:    -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB',system-ui,sans-serif;
+    --font-mono:    ui-monospace,'JetBrains Mono','IBM Plex Mono',Menlo,monospace;
+
+    --maxw: 1320px;
+    --gutter: clamp(20px, 4vw, 64px);
+  }
+  @supports (color: oklch(98.5% 0 0)) {
+    :root {
+      --bg:      oklch(98.5% 0 0);
+      --paper:   oklch(96% 0 0);
+      --surface: oklch(100% 0 0);
+      --fg:      oklch(14% 0 0);
+      --muted:   oklch(46% 0 0);
+      --border:  oklch(86% 0 0);
+      --hair:    oklch(80% 0 0);
+      --shadow-card: 0 1px 0 oklch(100% 0 0 / .9) inset, 0 28px 50px -32px oklch(14% 0 0 / .35);
+    }
+  }
+  *,*::before,*::after { box-sizing: border-box; }
+  html,body { margin:0; padding:0; }
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  img { max-width:100%; display:block; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; }
+
+  .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .serif { font-family: var(--font-display); font-weight: 400; }
+  .it { font-style: italic; }
+  .rule { height:1px; background: var(--border); width:100%; }
+  .hair { height:1px; background: var(--hair); width:100%; }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  ::selection { background: var(--fg); color: var(--bg); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ── Top nav ───────────────────────────────────────── */
+  header.top {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(251,251,251,.92);
+    background: color-mix(in oklch, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  header.top .row {
+    display:flex; align-items:center; justify-content:space-between;
+    height: 64px;
+  }
+  header.top .mark {
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--font-display);
+    font-size: 18px; letter-spacing: 0.01em;
+  }
+  header.top .mark .dot {
+    width:6px; height:6px;
+    background: var(--fg);
+    transform: rotate(45deg);
+  }
+  header.top nav ul {
+    list-style:none; padding:0; margin:0;
+    display:flex; gap: clamp(18px, 3vw, 36px);
+    font-size: 13px; letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  header.top nav a:hover { color: var(--fg); }
+  header.top .cta {
+    font-size: 13px; letter-spacing: 0.04em;
+    border:1px solid var(--fg);
+    padding: 10px 18px; border-radius: 999px;
+    transition: background .25s, color .25s;
+  }
+  header.top .cta:hover { background: var(--fg); color: var(--bg); }
+  @media (max-width: 720px) { header.top nav { display:none; } }
+
+  /* ── Hero meta row (intro + counter) ───────────────── */
+  .hero-meta {
+    padding-top: clamp(6px, 1vw, 14px);
+    padding-bottom: clamp(4px, .7vw, 8px);
+    display:grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px; align-items: end;
+  }
+  .hero-intro {
+    max-width: 740px;
+    min-width: 0;
+    display:flex;
+    flex-direction:column;
+    gap: 8px;
+  }
+  .hero-meta .ctrl { display:flex; align-items:center; gap: 14px; }
+  .hero-meta .counter {
+    font-family: var(--font-mono); font-size: 12px;
+    letter-spacing: 0.16em; color: var(--fg);
+    min-width: 60px; text-align: right;
+  }
+  .hero-meta .counter .of { color: var(--muted); }
+  .nav-btn {
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 1px solid var(--border);
+    display:inline-flex; align-items:center; justify-content:center;
+    color: var(--fg);
+    transition: background .2s, border-color .2s, color .2s, transform .2s;
+  }
+  .nav-btn:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .nav-btn:active { transform: scale(.96); }
+  .nav-btn svg { width: 16px; height: 16px; }
+  @media (max-width: 720px) {
+    .hero-meta {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 16px;
+    }
+    .hero-meta .ctrl { justify-self: start; }
+    .hero-intro { gap: 8px; }
+  }
+
+  /* ── Carousel stage ────────────────────────────────── */
+  .stage-wrap {
+    padding-top: clamp(0px, .5vw, 8px);
+    padding-bottom: clamp(2px, .8vw, 10px);
+    overflow: hidden;
+  }
+  .stage {
+    position: relative;
+    perspective: 1600px;
+    perspective-origin: 50% 55%;
+    height: clamp(230px, 23.5vw, 322px);
+    margin: 0 auto;
+    max-width: 1160px;
+  }
+  .slide {
+    position: absolute;
+    top: 0; left: 50%;
+    width: clamp(360px, 38vw, 545px);
+    aspect-ratio: 16 / 10;
+    margin-left: calc(clamp(360px, 38vw, 545px) / -2);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    transition: transform .9s cubic-bezier(.2,.7,.1,1), opacity .6s ease, filter .6s ease;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+    cursor: pointer;
+    user-select: none;
+  }
+  .slide img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
+    pointer-events: none;
+  }
+  .slide.is-center    { transform: translateX(0)    translateZ(0)     rotateY(0deg);  opacity: 1;   z-index: 5; cursor: default; }
+  .slide.is-prev      { transform: translateX(-47%) translateZ(-150px) rotateY( 28deg); opacity: .85; z-index: 4; filter: saturate(.95); }
+  .slide.is-next      { transform: translateX( 47%) translateZ(-150px) rotateY(-28deg); opacity: .85; z-index: 4; filter: saturate(.95); }
+  .slide.is-far-prev  { transform: translateX(-82%) translateZ(-300px) rotateY( 36deg); opacity: .4; z-index: 3; filter: saturate(.85); }
+  .slide.is-far-next  { transform: translateX( 82%) translateZ(-300px) rotateY(-36deg); opacity: .4; z-index: 3; filter: saturate(.85); }
+  .slide.is-hidden    { transform: translateX(0) translateZ(-700px); opacity: 0; pointer-events: none; z-index: 1; }
+  .slide:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+  @media (max-width: 1099px) {
+    .slide.is-far-prev, .slide.is-far-next { opacity: .25; }
+  }
+  @media (max-width: 959px) {
+    .slide.is-far-prev, .slide.is-far-next { opacity: 0; pointer-events: none; }
+    .slide.is-prev { transform: translateX(-32%) translateZ(-280px) rotateY( 28deg); opacity: .65; }
+    .slide.is-next { transform: translateX( 32%) translateZ(-280px) rotateY(-28deg); opacity: .65; }
+  }
+  @media (max-width: 720px) {
+    .stage { height: clamp(210px, 54vw, 320px); }
+    .slide { width: 84vw; margin-left: -42vw; }
+    .slide.is-prev, .slide.is-next { opacity: 0; pointer-events: none; }
+    .slide.is-center { transform: none; }
+  }
+
+  /* ── Focus split (about + meta grid) ───────────────── */
+  .focus-wrap { padding-top: 0; padding-bottom: clamp(40px, 6vw, 78px); }
+  .focus {
+    display: block;
+    align-items: start;
+    padding-top: clamp(10px, 1.1vw, 16px);
+    border-top: 1px solid var(--hair);
+  }
+  .focus-left { display:flex; flex-direction:column; gap: 10px; min-width: 0; }
+  .focus-left .kicker { color: var(--muted); }
+  .focus-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(25px, 2.55vw, 36px);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    margin: 0;
+    color: var(--fg);
+    transition: opacity .3s ease, transform .3s ease;
+    text-wrap: pretty;
+  }
+  .focus-title.fade { opacity: 0; transform: translateY(6px); }
+  .focus-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-body); font-size: 14px;
+    color: var(--fg);
+    border-bottom: 1px solid var(--fg);
+    padding-bottom: 3px;
+    align-self: start;
+    transition: gap .25s, color .25s, border-color .25s;
+  }
+  .focus-link:hover { gap: 14px; color: var(--muted); border-color: var(--muted); }
+
+  .about-copy {
+    max-width: 34em;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(20px, 1.9vw, 28px);
+    line-height: 1.18;
+    letter-spacing: 0;
+    color: var(--fg);
+    text-wrap: pretty;
+  }
+
+  /* ── Marquee (double-row) ──────────────────────────── */
+  .marquee {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden; padding: 14px 0;
+    background: var(--paper);
+  }
+  .marquee-track {
+    display: flex; gap: 56px;
+    white-space: nowrap;
+    animation: scroll 48s linear infinite;
+    font-family: var(--font-display); font-style: italic;
+    font-size: clamp(18px, 2vw, 26px); color: var(--fg);
+  }
+  .marquee-track.row-b {
+    animation-duration: 64s; animation-direction: reverse;
+    font-family: var(--font-mono); font-style: normal;
+    font-size: 13px; letter-spacing: 0.08em; text-transform: none;
+    color: var(--muted); padding-top: 6px;
+  }
+  .marquee-track span { display:inline-flex; align-items:center; gap: 56px; }
+  .marquee-track .star { color: var(--fg); font-style: normal; }
+  .marquee-track .slash { color: var(--muted); }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── Section frame ─────────────────────────────────── */
+  section.frame { padding: clamp(80px, 11vw, 160px) 0; }
+  #work { padding-top: clamp(50px, 7.2vw, 86px); padding-bottom: clamp(72px, 9.9vw, 144px); }
+  #skills { padding-top: clamp(36px, 4.5vw, 58px); padding-bottom: clamp(36px, 4.5vw, 58px); }
+  @media (min-width: 881px) {
+    #work .section-head,
+    #skills .section-head {
+      padding-left: clamp(18px, 2vw, 36px);
+      grid-template-columns: minmax(max-content, .9fr) 1.4fr;
+    }
+    #work .section-head h2,
+    #skills .section-head h2 {
+      white-space: nowrap;
+    }
+    #work .works-grid,
+    #skills .skills-content {
+      transform: scale(.9);
+      transform-origin: top center;
+    }
+  }
+  .section-head {
+    display:grid; grid-template-columns: 1fr 2fr;
+    gap: clamp(20px, 4vw, 64px); align-items: baseline;
+    margin-bottom: clamp(40px, 6vw, 72px);
+  }
+  #work .section-head,
+  #skills .section-head {
+    box-sizing: border-box;
+    padding-left: clamp(10px, 2vw, 28px);
+  }
+  .section-head h2 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(38px, 6vw, 84px);
+    line-height: 0.95; letter-spacing: -0.02em; margin:0;
+  }
+  #work .section-head h2,
+  #skills .section-head h2 {
+    font-size: clamp(34px, 5.4vw, 76px);
+  }
+  .section-head h2 .it { font-style: italic; }
+  .section-head .kicker { display:flex; flex-direction:column; gap:6px; padding-top:12px; }
+  @media (max-width: 760px) { .section-head { grid-template-columns: 1fr; } }
+  @media (max-width: 880px) {
+    #work,
+    #skills {
+      zoom: .9;
+    }
+  }
+
+  /* ── Works grid (2x2 book cards) ───────────────────── */
+  .works-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(25px, 3.6vw, 58px) clamp(25px, 3.6vw, 50px);
+  }
+  @media (max-width: 880px) { .works-grid { grid-template-columns: 1fr; } }
+  .work-card { display:flex; flex-direction:column; gap: 14px; }
+  .work-card h3 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(23px, 2.34vw, 32px);
+    line-height: 1.15; letter-spacing: -0.01em; margin: 0;
+    min-height: calc(1.15em * 2);
+    display: flex;
+    align-items: flex-end;
+  }
+  .work-card .lede {
+    margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5;
+    max-width: 44ch;
+    min-height: calc(1.55em * 3);
+  }
+  #work .work-card h3,
+  #work .work-card .lede {
+    box-sizing: border-box;
+    padding-left: clamp(10px, 1.6vw, 24px);
+  }
+  .work-card .lede.lede-wide { max-width: 56ch; }
+  @media (max-width: 880px) {
+    .work-card h3,
+    .work-card .lede { min-height: 0; }
+  }
+
+  /* book flip */
+  .book {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    cursor: pointer;
+    perspective: 1400px;
+    margin-top: 4px;
+  }
+  .book-page, .book-cover {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform 1.6s cubic-bezier(.2,.7,.1,1);
+    transform-origin: left center;
+  }
+  /* 默认：封面正面显示，内页背面隐藏 */
+  .book-cover {
+    background: var(--surface);
+    transform: rotateY(0deg);
+    z-index: 2;
+  }
+  .book-cover .cover-inner {
+    width:100%; height:100%; overflow:hidden;
+    background: var(--surface);
+  }
+  .book-cover .cover-shot {
+    width:100%; height:100%;
+    object-fit: fill; object-position: center;
+  }
+  .book-cover .corner {
+    position: absolute; top: 12px; right: 12px;
+    width: 22px; height: 22px;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  .book-page {
+    background: var(--paper);
+    padding: clamp(18px, 2.7vw, 29px);
+    display:flex; flex-direction:column; justify-content:space-between;
+    transform: rotateY(180deg);
+  }
+  .book-page .page-tag { color: var(--muted); }
+  .book-page .page-cta {
+    font-family: var(--font-display); font-size: clamp(18px, 1.8vw, 25px);
+    display:inline-flex; align-items:center; gap: 10px; align-self: end;
+  }
+  .book-page .page-cta .arrow { transition: transform .3s; }
+
+  /* 翻页：仅在 .flipping 时触发（由 JS 在点击"翻开项目"后添加） */
+  .book.flipping .book-cover { transform: rotateY(-180deg); }
+  .book.flipping .book-page  { transform: rotateY(0deg); }
+  .book.flipping .page-cta .arrow { transform: translateX(4px); }
+
+  .work-card .did {
+    list-style: none; padding: 0; margin: 4px 0 0;
+    display:flex; flex-direction:column; gap: 7px;
+  }
+  .work-card .did li {
+    font-size: 13px; line-height: 1.5; color: var(--fg);
+    padding-left: 14px; position: relative;
+  }
+  .work-card .did li::before {
+    content:""; position:absolute; left: 0; top: 0.55em;
+    width: 5px; height: 1px; background: var(--muted);
+  }
+  .work-card .open {
+    align-self: start;
+    font-family: var(--font-body); font-size: 13px;
+    border-bottom: 1px solid var(--fg);
+    padding-bottom: 3px;
+    transition: gap .25s;
+  }
+  .work-card .open:hover { color: var(--muted); border-color: var(--muted); }
+  .work-card .did,
+  .work-card .open {
+    font-family: 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Songti SC', serif;
+  }
+
+  /* ── Skills ────────────────────────────────────────── */
+  .skills-lede {
+    font-family: var(--font-display); font-style: italic;
+    font-size: clamp(18px, 1.8vw, 25px); line-height: 1.35;
+    color: var(--fg); margin: 0 0 clamp(32px, 4.5vw, 58px); max-width: 56ch;
+  }
+  .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--border); }
+  .cap {
+    padding: clamp(25px, 3.6vw, 40px) clamp(22px, 2.7vw, 32px);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display:flex; flex-direction:column; gap: 13px;
+  }
+  .cap:nth-child(3n) { border-right: none; }
+  .cap .cap-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
+  .cap h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.62vw, 23px); line-height: 1.2; margin: 0; }
+  .cap p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .cap ul { list-style:none; padding:0; margin: 6px 0 0; display:flex; flex-direction:column; gap: 6px; }
+  .cap li { font-family: 'Microsoft YaHei', '微软雅黑', sans-serif; font-size: 11px; letter-spacing: 0; color: var(--fg); display:flex; gap: 9px; }
+  .cap li::before { content:"—"; color: var(--muted); }
+  @media (max-width: 880px) {
+    .cap-grid { grid-template-columns: repeat(2, 1fr); }
+    .cap:nth-child(3n) { border-right: 1px solid var(--border); }
+    .cap:nth-child(2n) { border-right: none; }
+  }
+  @media (max-width: 480px) { .cap-grid { grid-template-columns: 1fr; } .cap { border-right: none !important; } }
+
+  /* ── Contact / footer ──────────────────────────────── */
+  footer.contact {
+    min-height: 100vh;
+    padding: clamp(88px, 12vw, 168px) 0 clamp(64px, 8vw, 112px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+  }
+  .contact-grid {
+    display:grid;
+    grid-template-columns: minmax(360px, .74fr) minmax(0, 1.55fr);
+    gap: clamp(40px, 5vw, 72px);
+    align-items: center;
+  }
+  .contact-grid h3 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(52px, 5.2vw, 82px);
+    line-height: 1.18; letter-spacing: 0; margin: 0;
+  }
+  .contact-copy {
+    margin: clamp(28px, 4vw, 48px) 0 0;
+    color: var(--muted);
+    max-width: 22em;
+    font-size: clamp(17px, 1.35vw, 22px);
+    line-height: 1.85;
+  }
+  .contact-methods {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3.5vw, 48px);
+  }
+  .contact-card {
+    text-align: center;
+    min-width: 0;
+  }
+  .contact-icon {
+    width: clamp(64px, 5.2vw, 84px);
+    height: clamp(64px, 5.2vw, 84px);
+    margin: 0 auto clamp(42px, 5vw, 68px);
+    border-radius: 999px;
+    background: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 40px -28px oklch(14% 0 0 / .45);
+  }
+  .contact-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: var(--fg);
+  }
+  .contact-label {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  .contact-value {
+    display: inline-block;
+    font-weight: 700;
+    font-size: clamp(20px, 1.7vw, 30px);
+    line-height: 1.15;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+    overflow-wrap: anywhere;
+  }
+  .contact-card:nth-child(3) .contact-value {
+    font-size: clamp(18px, 1.45vw, 24px);
+    white-space: nowrap;
+  }
+  .contact-value:hover { border-color: var(--fg); }
+  .contact-note {
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .contact-qr {
+    display: block;
+    width: clamp(132px, 12vw, 176px);
+    aspect-ratio: 1 / 1;
+    margin: 8px auto 0;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--surface);
+    box-shadow: 0 18px 36px -28px oklch(14% 0 0 / .4);
+  }
+  @media (max-width: 880px) {
+    footer.contact {
+      min-height: auto;
+      padding: 72px 0;
+      align-items: start;
+    }
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .contact-grid h3 { font-size: clamp(44px, 15vw, 72px); }
+    .contact-methods { grid-template-columns: 1fr; gap: 40px; }
+    .contact-card { text-align: left; display:grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center; }
+    .contact-icon { width: 56px; height: 56px; margin: 0; }
+    .contact-icon svg { width: 24px; height: 24px; }
+    .contact-label { margin-bottom: 8px; font-size: 15px; }
+    .contact-note { margin-top: 8px; font-size: 14px; }
+    .contact-qr {
+      width: min(160px, 48vw);
+      margin: 6px 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap row">
+    <a class="mark" href="#top" aria-label="刘丽主页">
+      <span class="dot" aria-hidden="true"></span>
+      <span>刘&nbsp;丽 &nbsp;·&nbsp; Liu&nbsp;Li</span>
+    </a>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="#work">作品</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+    <a class="cta" href="#contact">联系我 →</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero-meta wrap" aria-label="当前作品导航">
+    <div class="hero-intro">
+      <h2 class="focus-title" id="focusTitle">干饭情报局 · 校园美食信息平台</h2>
+      <a class="focus-link" id="focusLink" href="project-1.html">了解更多 <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="ctrl">
+      <span class="counter" aria-live="polite">
+        <span id="focusCounter">01</span><span class="of"> / 07</span>
+      </span>
+      <button class="nav-btn" type="button" data-dir="-1" aria-label="上一个作品">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg>
+      </button>
+      <button class="nav-btn" type="button" data-dir="1" aria-label="下一个作品">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
+      </button>
+    </div>
+  </section>
+
+  <div class="stage-wrap">
+    <div class="stage" id="stage" aria-roledescription="carousel" aria-label="精选作品轮播">
+      <div class="slide" data-i="0"
+        data-title="干饭情报局 · 校园美食信息平台"
+        data-href="project-1.html"
+        data-tech="Vue 3 · FastAPI"
+        data-role="全栈独立"
+        data-cat="Web App"
+        data-scope="设计 / 开发 / 部署">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="hero-ganfan.png" alt="干饭情报局 项目截图" loading="lazy" decoding="async" />
+      </div>
+      <div class="slide" data-i="1"
+        data-title="干饭情报局 · 榜单推荐"
+        data-href="project-4.html"
+        data-tech="Spring Boot · MySQL"
+        data-role="前端页面优化"
+        data-cat="AI Application"
+        data-scope="数据可视化">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="hero-data.png" alt="人文 AI 数据支撑 项目截图" loading="lazy" decoding="async" />
+      </div>
+      <div class="slide" data-i="2"
+        data-title="Quantrix Chat · 记忆型聊天助手"
+        data-href="project-2.html"
+        data-tech="FastAPI · LiteLLM"
+        data-role="用户端 + 管理端"
+        data-cat="AI Application"
+        data-scope="STT/TTS · 记忆">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="hero-memory.png" alt="Quantrix Chat 记忆与会话 项目截图" loading="lazy" decoding="async" />
+      </div>
+      <div class="slide" data-i="3"
+        data-title="Quantrix Admin · 后台管理"
+        data-href="project-2.html"
+        data-tech="FastAPI · PostgreSQL"
+        data-role="后台独立开发"
+        data-cat="Admin"
+        data-scope="用户 / 角色 / 配额">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="hero-admin-chat.png" alt="Quantrix Admin 后台管理 项目截图" loading="lazy" decoding="async" />
+      </div>
+      <div class="slide" data-i="4"
+        data-title="实验室座位预约 · 数据可视化"
+        data-href="project-3.html"
+        data-tech="RuoYi · Vue · ECharts"
+        data-role="二次开发"
+        data-cat="Visualization"
+        data-scope="座位 / 审核 / 统计">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="hero-seat-vis.png" alt="实验室座位预约 数据可视化 项目截图" loading="lazy" decoding="async" />
+      </div>
+      <div class="slide" data-i="5"
+        data-title="教学系统 · 学生端首页"
+        data-href="project-4.html"
+        data-tech="Spring Boot · Vue"
+        data-role="前端页面优化"
+        data-cat="AI Application"
+        data-scope="学生端首页">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="hero-homepage.png" alt="人文 AI 智能学习系统 首页截图" loading="lazy" decoding="async" />
+      </div>
+      <div class="slide" data-i="6"
+        data-title="教学系统 · 教师端课程统计"
+        data-href="project-4.html"
+        data-tech="Spring AI · RAG"
+        data-role="前端页面优化"
+        data-cat="AI Application"
+        data-scope="课程统计 / 教学引导">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="hero-ai-learn.png" alt="人文 AI 智能学习系统 学习舱 项目截图" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </div>
+
+  <section class="focus-wrap wrap" aria-label="当前作品详情">
+    <div class="focus">
+      <div class="focus-left">
+        <span class="mono kicker">ABOUT</span>
+        <p class="about-copy">我专注于 Spring Boot 全栈开发与 AI 应用构建，擅长将想法落地为可用、可维护、可扩展的产品。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track row-a">
+      <span>Welcome to my portfolio &nbsp;<em class="star">✦</em>&nbsp; Frontend engineering &nbsp;<em class="star">✦</em>&nbsp; AI applications &nbsp;<em class="star">✦</em>&nbsp; Vue + Spring Boot &nbsp;<em class="star">✦</em>&nbsp; RAG practice &nbsp;<em class="star">✦</em>&nbsp; Let&rsquo;s work together &nbsp;<em class="star">✦</em>&nbsp;</span>
+      <span>Welcome to my portfolio &nbsp;<em class="star">✦</em>&nbsp; Frontend engineering &nbsp;<em class="star">✦</em>&nbsp; AI applications &nbsp;<em class="star">✦</em>&nbsp; Vue + Spring Boot &nbsp;<em class="star">✦</em>&nbsp; RAG practice &nbsp;<em class="star">✦</em>&nbsp; Let&rsquo;s work together &nbsp;<em class="star">✦</em>&nbsp;</span>
+    </div>
+    <div class="marquee-track row-b">
+      <span>Frontend pages &nbsp;<em class="slash">／</em>&nbsp; Backend APIs &nbsp;<em class="slash">／</em>&nbsp; AI products &nbsp;<em class="slash">／</em>&nbsp; GuiYang &nbsp;<em class="slash">／</em>&nbsp; Open to projects &nbsp;<em class="slash">／</em>&nbsp;</span>
+      <span>Frontend pages &nbsp;<em class="slash">／</em>&nbsp; Backend APIs &nbsp;<em class="slash">／</em>&nbsp; AI products &nbsp;<em class="slash">／</em>&nbsp; GuiYang &nbsp;<em class="slash">／</em>&nbsp; Open to projects &nbsp;<em class="slash">／</em>&nbsp;</span>
+    </div>
+  </div>
+
+  <section id="work" class="frame wrap">
+    <div class="section-head">
+      <h2 class="reveal">我的<span class="it"> 作品。</span></h2>
+      <div class="kicker">
+        <span class="mono">§ 02</span>
+        <span class="mono">2025 — 2026 · 四件作品</span>
+      </div>
+    </div>
+
+    <div class="works-grid">
+
+      <article class="work-card reveal">
+        <h3>干饭情报局</h3>
+        <p class="lede">面向校园食堂的菜品点评系统，把菜品信息、同学评价和榜单推荐集中起来，让选餐更直观、更有参考。</p>
+        <div class="book" data-href="project-1.html" role="button" aria-label="打开 干饭情报局 详情">
+          <div class="book-page">
+            <div class="page-tag mono">No. 01 / 翻开内页</div>
+            <div class="page-cta serif">查看完整项目<span class="arrow">→</span></div>
+          </div>
+          <div class="book-cover">
+            <span class="corner" aria-hidden="true"></span>
+            <div class="cover-inner">
+              <img class="cover-shot" src="project-1-cover.png" alt="干饭情报局项目截图" />
+            </div>
+          </div>
+        </div>
+        <ul class="did">
+          <li>独立完成"干饭情报局"校园食堂菜品点评系统的设计、开发与部署上线</li>
+          <li>实现用户认证、菜品筛选搜索、热门 / 避坑榜单、菜品详情、评分评论、图片上传、收藏管理与管理员菜品维护</li>
+          <li>基于 Vue 3 + TypeScript + Vite、FastAPI + SQLAlchemy + SQLite 开发，并通过 JWT、路由守卫与权限控制区分学生和管理员操作</li>
+        </ul>
+        <a class="open" href="project-1.html">翻开项目 →</a>
+      </article>
+
+      <article class="work-card reveal">
+        <h3>Quantrix Chat</h3>
+        <p class="lede">让每一次提问都被真正理解，在记忆、推理与陪伴中，给你更聪明也更懂你的对话体验。</p>
+        <div class="book" data-href="project-2.html" role="button" aria-label="打开 Quantrix Chat 详情">
+          <div class="book-page">
+            <div class="page-tag mono">No. 02 / 翻开内页</div>
+            <div class="page-cta serif">查看完整项目<span class="arrow">→</span></div>
+          </div>
+          <div class="book-cover">
+            <span class="corner" aria-hidden="true"></span>
+            <div class="cover-inner">
+              <img class="cover-shot" src="project-2-cover.png" alt="Quantrix Chat 项目截图" />
+            </div>
+          </div>
+        </div>
+        <ul class="did">
+          <li>Quantrix 由 quantrix_chat 与 quantrix_admin 两部分组成，两个系统均由我完成部署上线</li>
+          <li>参与 quantrix_chat 用户端体验优化，完善会话区、设置入口、高频操作流程，并补充 STT/TTS、记忆优化与修改密码功能</li>
+          <li>独立完成 quantrix_admin，基于 FastAPI、fastapi-amis-admin、PostgreSQL 等实现用户、角色、预算、LiteLLM 配额与 key 管理及重置密码能力</li>
+        </ul>
+        <a class="open" href="project-2.html">翻开项目 →</a>
+      </article>
+
+      <article class="work-card reveal">
+        <h3>实验室座位预约系统</h3>
+        <p class="lede">以数据驱动实验室管理，让座位预约更智能，让资源流转更高效，让协作体验更从容。</p>
+        <div class="book" data-href="project-3.html" role="button" aria-label="打开 座位预约系统 详情">
+          <div class="book-page">
+            <div class="page-tag mono">No. 03 / 翻开内页</div>
+            <div class="page-cta serif">查看完整项目<span class="arrow">→</span></div>
+          </div>
+          <div class="book-cover">
+            <span class="corner" aria-hidden="true"></span>
+            <div class="cover-inner">
+              <img class="cover-shot" src="project-3-cover.png" alt="实验室座位预约系统项目截图" />
+            </div>
+          </div>
+        </div>
+        <ul class="did">
+          <li>基于 RuoYi-Vue 3.9.1 扩展开发"实验室座位预约系统"，将实验室业务作为独立 Maven 模块 ruoyi-lab 接入主工程</li>
+          <li>实现座位可视化总览、座位管理、临时预约、长期固定座位申请、管理员审核、统计看板与定时释放等功能</li>
+          <li>负责前后端业务开发、预约规则与冲突校验、RBAC 权限接入、学生注册流程改造与页面品牌化调整</li>
+        </ul>
+        <a class="open" href="project-3.html">翻开项目 →</a>
+      </article>
+
+      <article class="work-card reveal">
+        <h3>人文 AI 智能学习系统</h3>
+        <p class="lede lede-wide">将课程内容、知识图谱、学习行为与 AI 辅助整合进同一套系统，让教学过程可见、学习证据可追踪、教学引导更精准。</p>
+        <div class="book" data-href="project-4.html" role="button" aria-label="打开 人文 AI 详情">
+          <div class="book-page">
+            <div class="page-tag mono">No. 04 / 翻开内页</div>
+            <div class="page-cta serif">查看完整项目<span class="arrow">→</span></div>
+          </div>
+          <div class="book-cover">
+            <span class="corner" aria-hidden="true"></span>
+            <div class="cover-inner">
+              <img class="cover-shot" src="project-4-cover.png" alt="KnowledgeMS 项目截图" />
+            </div>
+          </div>
+        </div>
+        <ul class="did">
+          <li>参与 KnowledgeMS 教育知识管理平台的前端页面优化，主要负责学生端首页与教师端课程统计模块</li>
+          <li>围绕课程内容展示、学习数据呈现和教学统计分析，对页面布局、信息层级与数据展示方式进行调整</li>
+          <li>提升学生端浏览体验与教师端统计看板的阅读效率，并完成项目重新部署上线</li>
+        </ul>
+        <a class="open" href="project-4.html">翻开项目 →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills" class="frame wrap">
+    <div class="section-head">
+      <h2 class="reveal">我的<span class="it"> 技能。</span></h2>
+      <div class="kicker">
+        <span class="mono">§ 03</span>
+        <span class="mono">Spring Boot · AI 应用 · 前端与数据</span>
+      </div>
+    </div>
+
+    <div class="skills-content">
+      <p class="skills-lede reveal">熟悉 Vue、Spring Boot 与 JavaScript — 做前后端项目、AI 应用与基础业务系统开发。</p>
+
+      <div class="cap-grid">
+      <div class="cap reveal">
+        <span class="cap-num">01 / Spring Boot 后端开发</span>
+        <h3>把业务逻辑写成稳定的后端服务</h3>
+        <p>能基于 Java / Spring Boot 完成接口开发、业务逻辑、权限控制与数据库交互，把需求拆解成可运行、可维护的后端服务。</p>
+        <ul>
+          <li>Java / Spring Boot</li>
+          <li>RESTful API 接口开发</li>
+          <li>登录鉴权 / 权限控制</li>
+          <li>MySQL 数据库设计与查询</li>
+          <li>Maven / Git / 基础部署</li>
+        </ul>
+      </div>
+      <div class="cap reveal">
+        <span class="cap-num">02 / AI 应用开发</span>
+        <h3>把大模型能力接入真实业务场景</h3>
+        <p>不仅停留在 demo，能够围绕业务场景接入大模型能力，完成对话、知识库问答、文本处理、检索增强等 AI 应用功能。</p>
+        <ul>
+          <li>Spring AI / 大模型 API 接入</li>
+          <li>RAG / 知识库问答</li>
+          <li>向量检索 / 文档检索</li>
+          <li>AI 对话流程设计</li>
+          <li>文本生成、总结与信息提取</li>
+        </ul>
+      </div>
+      <div class="cap reveal">
+        <span class="cap-num">03 / 前端与数据基础</span>
+        <h3>完成页面交互、数据展示与数据库操作</h3>
+        <p>具备 HTML、CSS、JavaScript 和 Vue 基础，能完成管理后台、表单页面、数据列表、可视化图表等常见前端功能。</p>
+        <ul>
+          <li>HTML / CSS / JavaScript</li>
+          <li>Vue / TypeScript / Vite</li>
+          <li>组件化开发与状态管理</li>
+          <li>表单、列表、详情页开发</li>
+          <li>ECharts / 数据可视化</li>
+        </ul>
+      </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-intro reveal">
+        <h3>
+          从想法<br />
+          到上线，<br />
+          还有很多<br />
+          可能。
+        </h3>
+        <p class="contact-copy">这些项目记录了我对产品体验、系统实现和部署落地的阶段性实践，期待与你进一步交流。</p>
+      </div>
+      <div class="contact-methods reveal" aria-label="联系方式">
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.6 3.1 3.5 5 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.2 1.3.4 2.7.7 4.1.7.7 0 1.3.6 1.3 1.3v3.5c0 .7-.6 1.3-1.3 1.3C10.4 21.8 2.2 13.6 2.2 3.3 2.2 2.6 2.8 2 3.5 2H7c.7 0 1.3.6 1.3 1.3 0 1.4.2 2.8.7 4.1.1.4 0 .9-.3 1.2l-2.1 2.2z"/></svg>
+          </span>
+          <div>
+            <p class="contact-label">电话</p>
+            <a class="contact-value" href="tel:19078605193">19078605193</a>
+            <p class="contact-note">项目沟通 / 面试联系</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9.2 3.7c-4.1 0-7.4 2.7-7.4 6.1 0 2 1.1 3.7 2.8 4.8l-.6 2.1 2.5-1.2c.8.2 1.7.4 2.7.4h.4c-.2-.7-.3-1.3-.3-2 0-3.3 3.2-5.9 7.1-5.9h.3c-.9-2.5-3.9-4.3-7.5-4.3zm-2.5 4.9c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.5 1-1 1zm5 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/><path d="M22.2 13.8c0-2.8-2.7-5.1-6-5.1s-6 2.3-6 5.1 2.7 5.1 6 5.1c.7 0 1.4-.1 2-.3l2.1 1-.5-1.7c1.5-.9 2.4-2.4 2.4-4.1zm-8.1-1c-.5 0-.8-.3-.8-.8s.3-.8.8-.8.8.3.8.8-.3.8-.8.8zm4.1 0c-.5 0-.8-.3-.8-.8s.3-.8.8-.8.8.3.8.8-.3.8-.8.8z"/></svg>
+          </span>
+          <div>
+            <p class="contact-label">微信</p>
+            <img class="contact-qr" src="wechat-qr.jpg" alt="微信二维码" loading="lazy" />
+            <p class="contact-note">添加请备注来源</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3.5 5h17c.8 0 1.5.7 1.5 1.5v11c0 .8-.7 1.5-1.5 1.5h-17c-.8 0-1.5-.7-1.5-1.5v-11C2 5.7 2.7 5 3.5 5zm.9 2.2 7.6 5.2 7.6-5.2H4.4zm15.7 1.9-7.6 5.1c-.3.2-.7.2-1 0L3.9 9.1v8.1h16.2V9.1z"/></svg>
+          </span>
+          <div>
+            <p class="contact-label">邮箱</p>
+            <a class="contact-value" href="mailto:2247846390@qq.com">2247846390@qq.com</a>
+            <p class="contact-note">简历沟通 / 面试邀约</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var contactCards = document.querySelectorAll('.contact-card');
+  if (contactCards.length >= 2) {
+    var wechatBody = contactCards[1].querySelector('div');
+    if (wechatBody) {
+      wechatBody.innerHTML = '<p class="contact-label">微信</p><img class="contact-qr" src="wechat-qr.jpg" alt="微信二维码" loading="lazy" />';
+    }
+  }
+
+  // ── Carousel state machine ──────────────────────────
+  var stage = document.getElementById('stage');
+  if (stage) {
+    var slides = Array.prototype.slice.call(stage.querySelectorAll('.slide'));
+    var N = slides.length;
+    var i = 0;
+    var timer = null;
+    var hovering = false;
+    var inView = true;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var AUTOPLAY_MS = 3000;
+
+    var counterEl = document.getElementById('focusCounter');
+    var titleEl   = document.getElementById('focusTitle');
+    var linkEl    = document.getElementById('focusLink');
+    var STATE_BY_DELTA = { '-2':'is-far-prev', '-1':'is-prev', '0':'is-center', '1':'is-next', '2':'is-far-next' };
+
+    function pos(j){ var d = j - i; if (d > N/2) d -= N; if (d < -N/2) d += N; return d; }
+    function loadSlideImage(s){
+      var img = s && s.querySelector('img[data-src]');
+      if (!img) return;
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    }
+    function loadVisibleImages(){
+      for (var k = 0; k < N; k++) {
+        if (Math.abs(pos(k)) <= 2) loadSlideImage(slides[k]);
+      }
+    }
+    function applyStates(){
+      for (var k = 0; k < N; k++) {
+        var s = slides[k];
+        var d = pos(k);
+        var cls = STATE_BY_DELTA[String(d)] || 'is-hidden';
+        s.className = 'slide ' + cls;
+        s.setAttribute('aria-hidden', cls === 'is-center' ? 'false' : 'true');
+        s.tabIndex = cls === 'is-center' ? 0 : -1;
+      }
+    }
+    function swapFocus(){
+      var s = slides[i]; if (!s) return;
+      if (counterEl) counterEl.textContent = String(i+1).padStart(2,'0');
+      if (titleEl) {
+        titleEl.classList.add('fade');
+        setTimeout(function(){
+          titleEl.textContent = s.dataset.title || '';
+          if (linkEl) linkEl.href = s.dataset.href || '#';
+          titleEl.classList.remove('fade');
+        }, 220);
+      }
+    }
+    function render(){ applyStates(); loadVisibleImages(); swapFocus(); }
+    function go(delta){ i = ((i + delta) % N + N) % N; render(); restart(); }
+    function restart(){
+      clearInterval(timer);
+      if (reduced || !inView) return;
+      timer = setInterval(function(){ if (!hovering) go(1); }, AUTOPLAY_MS);
+    }
+
+    document.querySelectorAll('.nav-btn[data-dir]').forEach(function(btn){
+      btn.addEventListener('click', function(){ go(parseInt(btn.dataset.dir, 10) || 1); });
+    });
+    slides.forEach(function(s, j){
+      s.addEventListener('click', function(){ if (j !== i) { i = j; render(); restart(); } });
+      s.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.click(); }
+      });
+    });
+    document.addEventListener('keydown', function(e){
+      if (!inView) return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); go(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1);  }
+    });
+    stage.addEventListener('mouseenter', function(){ hovering = true; });
+    stage.addEventListener('mouseleave', function(){ hovering = false; });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          inView = en.isIntersecting;
+          if (inView) restart(); else clearInterval(timer);
+        });
+      }, { threshold: 0.2 });
+      io.observe(stage);
+    }
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var onMQ = function(){ reduced = mq.matches; restart(); };
+      if (mq.addEventListener) mq.addEventListener('change', onMQ);
+      else if (mq.addListener) mq.addListener(onMQ);
+    }
+
+    render();
+    restart();
+  }
+
+  // ── Book-flip cards: 点击翻页后再跳转 ─────────────────
+  // 默认显示封面图；点击卡片或"翻开项目 →"链接，先翻页 1.6s 再跳转。
+  function flipAndGo(card, href){
+    if (!href || card.classList.contains('flipping')) return;
+    card.classList.add('flipping');
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var delay = prefersReduced ? 0 : 1700; // 与 CSS transition 1.6s 对齐
+    setTimeout(function(){ window.location.href = href; }, delay);
+  }
+  document.querySelectorAll('.work-card').forEach(function(card){
+    var book = card.querySelector('.book[data-href]');
+    var openLink = card.querySelector('.open');
+    var href = (book && book.dataset.href) || (openLink && openLink.getAttribute('href')) || null;
+    if (book) {
+      book.addEventListener('click', function(e){ e.preventDefault(); flipAndGo(book, href); });
+      book.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipAndGo(book, href); }
+      });
+      book.tabIndex = 0;
+    }
+    if (openLink && book) {
+      openLink.addEventListener('click', function(e){ e.preventDefault(); flipAndGo(book, href); });
+    }
+  });
+
+  // ── Reveal-on-scroll ────────────────────────────────
+  if ('IntersectionObserver' in window) {
+    var rio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el){ rio.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // ── Smooth anchor scroll respecting sticky header ───
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      var t = document.getElementById(id); if (!t) return;
+      e.preventDefault();
+      var y = t.getBoundingClientRect().top + window.pageYOffset - 64;
+      window.scrollTo({ top: y, behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

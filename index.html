@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>刘丽 · 个人作品集</title>
+<style>
+  :root {
+    --bg:      oklch(98.5% 0.003 95);
+    --paper:   oklch(96.8% 0.005 92);
+    --surface: oklch(100% 0 0);
+    --fg:      oklch(18% 0.012 70);
+    --muted:   oklch(46% 0.012 70);
+    --border:  oklch(88% 0.008 90);
+    --hair:    oklch(82% 0.01 90);
+    --accent:  oklch(48% 0.11 28);
+
+    --font-display: 'Iowan Old Style','Charter','Source Serif Pro',Georgia,'Songti SC','STSong',serif;
+    --font-body:    -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB',system-ui,sans-serif;
+    --font-mono:    ui-monospace,'JetBrains Mono','IBM Plex Mono',Menlo,monospace;
+
+    --maxw: 1320px;
+    --gutter: clamp(20px, 4vw, 64px);
+  }
+
+  *,*::before,*::after { box-sizing: border-box; }
+  html,body { margin:0; padding:0; }
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  img { max-width:100%; display:block; }
+  a { color: inherit; text-decoration: none; }
+
+  .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .serif { font-family: var(--font-display); font-weight: 400; }
+  .accent { color: var(--accent); }
+  .rule { height:1px; background: var(--border); width:100%; }
+  .hair { height:1px; background: var(--hair); width:100%; }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  /* ── Top nav ───────────────────────────────────────── */
+  header.top {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in oklch, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  header.top .row {
+    display:flex; align-items:center; justify-content:space-between;
+    height: 64px;
+  }
+  header.top .mark {
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--font-display);
+    font-size: 18px; letter-spacing: 0.01em;
+  }
+  header.top .mark .dot {
+    width:8px; height:8px; border-radius:50%;
+    background: var(--accent);
+  }
+  header.top nav ul {
+    list-style:none; padding:0; margin:0;
+    display:flex; gap: clamp(18px, 3vw, 36px);
+    font-size: 13px; letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  header.top nav a:hover { color: var(--fg); }
+  header.top .cta {
+    font-size: 13px; letter-spacing: 0.04em;
+    border:1px solid var(--fg);
+    padding: 10px 18px; border-radius: 999px;
+    transition: background .25s, color .25s;
+  }
+  header.top .cta:hover { background: var(--fg); color: var(--bg); }
+  @media (max-width: 720px) {
+    header.top nav { display:none; }
+  }
+
+  /* ── Hero ──────────────────────────────────────────── */
+  .hero {
+    padding-top: clamp(48px, 8vw, 120px);
+    padding-bottom: clamp(60px, 9vw, 140px);
+    position: relative;
+  }
+  .hero .meta-row {
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:24px; flex-wrap:wrap;
+    margin-bottom: clamp(40px, 6vw, 80px);
+  }
+  .hero .meta-row .left, .hero .meta-row .right {
+    display:flex; flex-direction:column; gap: 6px;
+  }
+  .hero .meta-row .right { text-align:right; align-items:flex-end; }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(56px, 13.5vw, 220px);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: var(--fg);
+  }
+  .hero h1 .it { font-style: italic; color: var(--accent); }
+  .hero h1 .small {
+    display:block;
+    font-size: clamp(28px, 5vw, 72px);
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    line-height: 1;
+    margin-top: 0.25em;
+    font-style: italic;
+  }
+
+  .hero .subline {
+    margin-top: clamp(36px, 5vw, 64px);
+    display:grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(20px, 4vw, 64px);
+    align-items: start;
+  }
+  .hero .subline p {
+    margin:0;
+    font-size: clamp(16px, 1.4vw, 19px);
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+  .hero .subline .lede {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.35;
+    color: var(--fg);
+    font-style: italic;
+    text-wrap: pretty;
+  }
+  @media (max-width: 760px) {
+    .hero .subline { grid-template-columns: 1fr; }
+  }
+
+  .hero .actions {
+    margin-top: clamp(36px, 5vw, 56px);
+    display:flex; gap: 14px; flex-wrap: wrap;
+    align-items:center;
+  }
+  .btn {
+    display:inline-flex; align-items:center; gap: 10px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 14px; letter-spacing: 0.02em;
+    transition: transform .25s, background .25s, color .25s, border-color .25s;
+  }
+  .btn-primary { background: var(--fg); color: var(--bg); }
+  .btn-primary:hover { transform: translateY(-1px); background: var(--accent); }
+  .btn-ghost { color: var(--fg); border:1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--fg); }
+  .btn .arrow {
+    display:inline-block; transition: transform .3s ease;
+  }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* index strip */
+  .index-strip {
+    margin-top: clamp(56px, 8vw, 96px);
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+  }
+  .index-strip .cell {
+    padding: 22px 18px 22px 0;
+    border-right: 1px solid var(--border);
+  }
+  .index-strip .cell:last-child { border-right:none; }
+  .index-strip .num { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+  .index-strip .ttl {
+    font-family: var(--font-display);
+    font-size: clamp(18px, 1.6vw, 22px);
+    margin-top: 6px;
+    line-height: 1.2;
+  }
+  .index-strip .desc { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 880px) {
+    .index-strip { grid-template-columns: repeat(2, 1fr); }
+    .index-strip .cell:nth-child(2n) { border-right:none; }
+    .index-strip .cell:nth-child(-n+2) { border-bottom:1px solid var(--border); }
+    .index-strip .cell:nth-child(3) { border-right:none; }
+  }
+  @media (max-width: 480px) {
+    .index-strip { grid-template-columns: 1fr; }
+    .index-strip .cell { border-right:none; border-bottom:1px solid var(--border); }
+    .index-strip .cell:last-child { border-bottom:none; }
+  }
+
+  /* ── Section: About ────────────────────────────────── */
+  section { padding: clamp(80px, 11vw, 160px) 0; }
+  .section-head {
+    display:grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(20px, 4vw, 64px);
+    align-items: baseline;
+    margin-bottom: clamp(40px, 6vw, 72px);
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 6vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    margin:0;
+  }
+  .section-head h2 .it { font-style: italic; color: var(--accent); }
+  .section-head .kicker {
+    align-self: start;
+    display:flex; flex-direction:column; gap: 6px;
+    padding-top: 12px;
+  }
+  @media (max-width: 760px) {
+    .section-head { grid-template-columns: 1fr; }
+  }
+
+  .about-grid {
+    display:grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(28px, 5vw, 72px);
+  }
+  .about-grid p {
+    font-family: var(--font-display);
+    font-size: clamp(18px, 1.7vw, 22px);
+    line-height: 1.55;
+    color: var(--fg);
+    margin: 0 0 1.1em 0;
+  }
+  .about-grid .small {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  @media (max-width: 880px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Selected work ─────────────────────────────────── */
+  .work-list { border-top: 1px solid var(--fg); }
+  .work-row {
+    display:grid;
+    grid-template-columns: 60px 1.2fr 1fr 0.8fr 80px;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding .35s ease, background .35s ease;
+    position: relative;
+  }
+  .work-row:hover { padding-left: 14px; padding-right: 14px; background: var(--paper); }
+  .work-row .n { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.08em; }
+  .work-row .title {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.4vw, 34px);
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+  }
+  .work-row .title .it { font-style: italic; color: var(--accent); opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s; display:inline-block; }
+  .work-row:hover .title .it { opacity: 1; transform: translateX(0); }
+  .work-row .role { font-size: 13px; color: var(--muted); }
+  .work-row .year { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.06em; }
+  .work-row .arrow {
+    justify-self: end;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    transition: background .3s, color .3s, border-color .3s, transform .3s;
+  }
+  .work-row:hover .arrow { background: var(--fg); color: var(--bg); border-color: var(--fg); transform: rotate(-45deg); }
+
+  @media (max-width: 880px) {
+    .work-row { grid-template-columns: 36px 1fr 56px; row-gap: 6px; }
+    .work-row .role { grid-column: 2 / 3; }
+    .work-row .year { grid-column: 2 / 3; }
+    .work-row .arrow { grid-row: 1 / span 3; align-self:center; }
+  }
+
+  /* ── Capabilities ──────────────────────────────────── */
+  .cap-grid {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+  .cap {
+    padding: clamp(28px, 4vw, 44px) clamp(24px, 3vw, 36px);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cap:nth-child(3n) { border-right: none; }
+  .cap .h {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 1.8vw, 26px);
+    margin: 0 0 12px 0;
+    line-height: 1.2;
+  }
+  .cap .desc { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0 0 18px 0; }
+  .cap ul { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
+  .cap li { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--fg); display:flex; gap:10px; }
+  .cap li::before { content:""; width:1ch; color: var(--muted); content:"—"; }
+  @media (max-width: 880px) {
+    .cap-grid { grid-template-columns: repeat(2, 1fr); }
+    .cap:nth-child(3n) { border-right: 1px solid var(--border); }
+    .cap:nth-child(2n) { border-right: none; }
+  }
+  @media (max-width: 480px) {
+    .cap-grid { grid-template-columns: 1fr; }
+    .cap { border-right: none !important; }
+  }
+
+  /* ── Manifesto / pull-quote ────────────────────────── */
+  .manifesto { padding: clamp(80px, 12vw, 180px) 0; }
+  .manifesto blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(28px, 4.4vw, 64px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    max-width: 22ch;
+  }
+  .manifesto blockquote .accent { font-style: normal; }
+  .manifesto .signature {
+    margin-top: clamp(36px, 5vw, 56px);
+    display:flex; align-items:center; gap: 14px;
+    color: var(--muted);
+  }
+  .manifesto .signature .line { flex:1; height:1px; background: var(--border); }
+
+  /* ── Contact / footer ──────────────────────────────── */
+  footer.contact {
+    padding: clamp(80px, 10vw, 140px) 0 40px;
+    border-top: 1px solid var(--fg);
+  }
+  .contact-grid {
+    display:grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+  }
+  .contact-grid h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(40px, 5.5vw, 80px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .contact-grid h3 .it { font-style: italic; color: var(--accent); }
+  .contact-grid .col h4 {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 14px 0; font-weight: 500;
+  }
+  .contact-grid .col ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap: 8px; }
+  .contact-grid .col a {
+    display:inline-flex; align-items:center; gap: 8px;
+    font-size: 15px;
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s;
+  }
+  .contact-grid .col a:hover { border-color: var(--fg); }
+  @media (max-width: 880px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  .colophon {
+    margin-top: clamp(60px, 8vw, 100px);
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display:flex; justify-content:space-between; gap: 16px; flex-wrap: wrap;
+    color: var(--muted); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* ── Marquee ───────────────────────────────────────── */
+  .marquee {
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    overflow: hidden;
+    padding: 18px 0;
+    background: var(--paper);
+  }
+  .marquee-track {
+    display: flex; gap: 56px;
+    white-space: nowrap;
+    animation: scroll 40s linear infinite;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(18px, 2vw, 26px);
+    color: var(--fg);
+  }
+  .marquee-track span { display:inline-flex; align-items:center; gap: 56px; }
+  .marquee-track .star { color: var(--accent); font-style: normal; }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* reveal-on-scroll */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap row">
+    <a class="mark" href="#top" aria-label="刘丽主页">
+      <span class="dot" aria-hidden="true"></span>
+      <span>刘&nbsp;丽 &nbsp;·&nbsp; Liu&nbsp;Li</span>
+    </a>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="#work">作品</a></li>
+        <li><a href="#capabilities">能力</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+    <a class="cta" href="#contact">联系我 →</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ─────────── HERO ─────────── -->
+  <section class="hero wrap">
+    <div class="meta-row">
+      <div class="left">
+        <span class="mono">作品集 &nbsp;·&nbsp; 2025 — 2026</span>
+        <span class="mono">北京 / 远程合作</span>
+      </div>
+      <div class="right">
+        <span class="mono">No. 01 / 首页</span>
+        <span class="mono">在接精选项目</span>
+      </div>
+    </div>
+
+    <h1 class="reveal">
+      Hi, I&rsquo;m<br />
+      <span class="it">Liu&nbsp;Li</span><span>.</span>
+      <span class="small">A designer of quiet things.</span>
+    </h1>
+
+    <div class="subline reveal">
+      <p class="lede">
+        “克制地做设计 — 让排版、留白和节奏说话。”
+      </p>
+      <p>
+        我为重视细节的团队打磨产品界面、品牌系统与编辑型页面 — 那种用户察觉不到、但少了就会别扭的细节。当下专注于工具、金融与文化领域。
+      </p>
+    </div>
+
+    <div class="actions reveal">
+      <a class="btn btn-primary" href="#work">
+        查看精选作品 <span class="arrow">→</span>
+      </a>
+      <a class="btn btn-ghost" href="#contact">
+        打个招呼 <span class="arrow">↗</span>
+      </a>
+    </div>
+
+    <div class="index-strip reveal" aria-label="章节索引">
+      <div class="cell"><div class="num">01 / 作品</div><div class="ttl">精选项目</div><div class="desc">近期的产品、品牌与编辑作品 — 2022 至今。</div></div>
+      <div class="cell"><div class="num">02 / 能力</div><div class="ttl">我擅长什么</div><div class="desc">产品 · 品牌 · 编辑 · 动效。</div></div>
+      <div class="cell"><div class="num">03 / 联系</div><div class="ttl">保持联系</div><div class="desc">合作邀约、慢通信、一杯咖啡 — 都欢迎。</div></div>
+    </div>
+  </section>
+
+  <!-- marquee divider -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>精选作品&nbsp;<em class="star">✦</em>&nbsp;产品设计&nbsp;<em class="star">✦</em>&nbsp;品牌识别&nbsp;<em class="star">✦</em>&nbsp;编辑型页面&nbsp;<em class="star">✦</em>&nbsp;字体先行&nbsp;<em class="star">✦</em>&nbsp;</span>
+      <span>精选作品&nbsp;<em class="star">✦</em>&nbsp;产品设计&nbsp;<em class="star">✦</em>&nbsp;品牌识别&nbsp;<em class="star">✦</em>&nbsp;编辑型页面&nbsp;<em class="star">✦</em>&nbsp;字体先行&nbsp;<em class="star">✦</em>&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ─────────── WORK ─────────── -->
+  <section id="work" class="wrap">
+    <div class="section-head">
+      <h2 class="reveal">精选<span class="it"> 作品。</span></h2>
+      <div class="kicker">
+        <span class="mono">§ 01</span>
+        <span class="mono">2022 — 2026 · 六件作品</span>
+      </div>
+    </div>
+
+    <div class="work-list" role="list">
+      <a class="work-row reveal" href="#" role="listitem">
+        <div class="n">01</div>
+        <div class="title">子午银行 <span class="it">— 更平静的账本。</span></div>
+        <div class="role">产品设计 · 设计系统</div>
+        <div class="year">2026</div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="work-row reveal" href="#" role="listitem">
+        <div class="n">02</div>
+        <div class="title">合刊编辑 <span class="it">— 一本生在网页上的杂志。</span></div>
+        <div class="role">编辑设计 · 字体系统</div>
+        <div class="year">2025</div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="work-row reveal" href="#" role="listitem">
+        <div class="n">03</div>
+        <div class="title">海岚影业 <span class="it">— 一家影业公司的视觉识别。</span></div>
+        <div class="role">品牌识别 · 艺术指导</div>
+        <div class="year">2025</div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="work-row reveal" href="#" role="listitem">
+        <div class="n">04</div>
+        <div class="title">静工具 <span class="it">— 一款开发者控制台的重设计。</span></div>
+        <div class="role">产品设计 · 动效</div>
+        <div class="year">2025</div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="work-row reveal" href="#" role="listitem">
+        <div class="n">05</div>
+        <div class="title">原野出版 <span class="it">— 一套丛书与配套官网。</span></div>
+        <div class="role">编辑设计 · 品牌识别</div>
+        <div class="year">2023</div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="work-row reveal" href="#" role="listitem">
+        <div class="n">06</div>
+        <div class="title">北作 <span class="it">— 一个手作人市集。</span></div>
+        <div class="role">产品 · 品牌</div>
+        <div class="year">2022</div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─────────── CAPABILITIES ─────────── -->
+  <section id="capabilities" class="wrap">
+    <div class="section-head">
+      <h2 class="reveal">我的<span class="it"> 能力。</span></h2>
+      <div class="kicker">
+        <span class="mono">§ 02</span>
+        <span class="mono">能力范围 与 工艺</span>
+      </div>
+    </div>
+
+    <div class="cap-grid">
+      <div class="cap reveal">
+        <h3 class="h">产品设计</h3>
+        <p class="desc">为软件团队提供端到端的界面工作 — 从粗略流程到上线的系统。习惯与工程师同桌工作。</p>
+        <ul>
+          <li>信息架构</li>
+          <li>交互设计</li>
+          <li>设计系统</li>
+          <li>交互原型</li>
+        </ul>
+      </div>
+      <div class="cap reveal">
+        <h3 class="h">品牌与识别</h3>
+        <p class="desc">为初创公司、工作室与出版机构构建识别系统。克制、耐用，不为一季而做，是为了被使用很多年。</p>
+        <ul>
+          <li>字标 与 标识</li>
+          <li>字体系统</li>
+          <li>品牌规范 与 工具包</li>
+          <li>发布物料</li>
+        </ul>
+      </div>
+      <div class="cap reveal">
+        <h3 class="h">编辑与网页</h3>
+        <p class="desc">长文页面、专题站与数字出版物。在这里，排版本身就是界面，节奏就是设计。</p>
+        <ul>
+          <li>字体先行的版式</li>
+          <li>长文阅读体验</li>
+          <li>专题站点</li>
+          <li>邮件通讯</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── MANIFESTO ─────────── -->
+  <section class="manifesto wrap">
+    <div class="reveal">
+      <blockquote>
+        做得更少，<span class="it accent">慢慢做</span>，用心做。
+      </blockquote>
+      <div class="signature">
+        <span class="mono">— 刘丽，工作室札记 No. 04</span>
+        <span class="line" aria-hidden="true"></span>
+        <span class="mono">2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── CONTACT / FOOTER ─────────── -->
+  <footer id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <h3 class="reveal">
+            一起做<br />
+            一件经过<br />
+            <span class="it">深思的事。</span>
+          </h3>
+          <p style="margin-top:24px;color:var(--muted);max-width:36ch;line-height:1.6">
+            合作邀约、慢通信，偶尔一杯咖啡 — 都欢迎。
+          </p>
+        </div>
+        <div class="col">
+          <h4>邮箱</h4>
+          <ul>
+            <li><a href="mailto:hello@liuli.studio">hello@liuli.studio</a></li>
+            <li><a href="mailto:work@liuli.studio">work@liuli.studio</a></li>
+          </ul>
+          <h4 style="margin-top:32px">日程</h4>
+          <ul>
+            <li><a href="#">预约一次见面 →</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>其它平台</h4>
+          <ul>
+            <li><a href="#">Are.na ↗</a></li>
+            <li><a href="#">小红书 ↗</a></li>
+            <li><a href="#">Dribbble ↗</a></li>
+            <li><a href="#">微信公众号 ↗</a></li>
+          </ul>
+          <h4 style="margin-top:32px">通讯</h4>
+          <ul>
+            <li><a href="#">每月一封短信 →</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="colophon">
+        <span>© 2022 — 2026 &nbsp;·&nbsp; 刘丽 / Liu Li</span>
+        <span>字体：Iowan Old Style 与 苹方</span>
+        <span>设计于北京</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // gentle reveal-on-scroll, no library
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // smooth anchor scroll without scrollIntoView
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (ev) => {
+      const id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      ev.preventDefault();
+      const y = el.getBoundingClientRect().top + window.scrollY - 56;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>

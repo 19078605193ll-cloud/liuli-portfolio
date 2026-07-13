@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>干饭情报局 · 刘丽 作品集</title>
+<style>
+  :root{
+    --bg:oklch(98.5% 0 0);--paper:oklch(96% 0 0);--surface:oklch(100% 0 0);
+    --fg:oklch(14% 0 0);--muted:oklch(46% 0 0);--border:oklch(86% 0 0);
+    --font-display:'Iowan Old Style','Charter','Source Serif Pro',Georgia,'Songti SC','STSong',serif;
+    --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB',system-ui,sans-serif;
+    --font-mono:ui-monospace,'JetBrains Mono','IBM Plex Mono',Menlo,monospace;
+    --maxw:1320px;--gutter:clamp(20px,4vw,64px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;overflow-x:hidden}
+  @media(min-width:761px){body{zoom:1.1;width:90.909%;padding-left:36px}}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--fg);color:var(--bg)}
+  .mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+
+  header.top{position:sticky;top:0;z-index:50;background:color-mix(in oklch,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--border)}
+  header.top .row{display:flex;align-items:center;justify-content:space-between;height:64px}
+  header.top .back{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:16px}
+  header.top .back .arrow{display:inline-block;transition:transform .3s}
+  header.top .back:hover .arrow{transform:translateX(-4px)}
+  header.top .num{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+
+  /* Page flip-in */
+  main{transform-origin:left center;perspective:2200px}
+  main.flip-in{animation:flipIn 1s cubic-bezier(.7,.05,.3,1) both}
+  @keyframes flipIn{
+    0%{opacity:0;transform:rotateY(75deg) translateX(60px);box-shadow:24px 24px 50px -10px color-mix(in oklch,var(--fg) 35%,transparent)}
+    60%{opacity:1}
+    100%{opacity:1;transform:none;box-shadow:none}
+  }
+
+  .hero-p{padding:clamp(28px,3.6vw,56px) 0 clamp(20px,2.4vw,32px)}
+  .p-title{font-family:var(--font-body);font-weight:700;font-size:clamp(36px,4.6vw,60px);letter-spacing:-.02em;line-height:1.05;margin:0 0 12px;color:var(--fg)}
+  .p-en{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 28px}
+  .p-lede{font-size:15px;line-height:1.55;color:var(--fg);max-width:56ch;margin:0 0 32px}
+  .meta-strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:0;padding:0}
+  .meta-strip .cell{padding:14px 18px;border-right:1px solid var(--border);min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .meta-strip .cell:last-child{border-right:none}
+  .meta-strip dt{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .meta-strip dd{margin:0;font-size:14px;line-height:1.5;color:var(--fg)}
+
+  section.block{padding:clamp(28px,3.2vw,44px) 0}
+  .s-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .s-head::before{content:"";width:8px;height:8px;background:var(--fg);flex:none;display:block}
+  .s-head h2{font-family:var(--font-body);font-weight:600;font-size:20px;letter-spacing:-.005em;margin:0;line-height:1;color:var(--fg)}
+  .s-head .s-num{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+  .p-body{font-size:15px;line-height:1.7;color:var(--fg);max-width:62ch;margin:0 0 14px}
+
+  .stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+  .stack li{font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--fg);padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
+
+  .features{list-style:none;margin:0;padding:0;max-width:1020px;display:flex;flex-direction:column;gap:clamp(24px,3vw,44px)}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,32px);align-items:center}
+  .feat.feature-focus{grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);align-items:start}
+  .feat.reverse{direction:rtl}
+  .feat.reverse>*{direction:ltr}
+  .feat-img{aspect-ratio:16/10;margin:0;background:var(--paper);border:1px solid var(--border);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px}
+  .feat-img::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 18px,color-mix(in oklch,var(--fg) 4%,transparent) 18px 19px);pointer-events:none}
+  .feat-img .ph-tag{position:absolute;top:14px;left:14px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;z-index:1}
+  .feat-img .ph-title{position:relative;z-index:1;font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--muted)}
+  .feat-img .ph-tag,.feat-img .ph-title{display:none}
+  .feat-img.has-shot{padding:0;background:color-mix(in oklch,var(--surface) 96%,white 4%)}
+  .feat.feature-focus .feat-img.has-shot{aspect-ratio:32/15}
+  .feat-img.has-shot::before{display:none}
+  .feat-img.has-shot img{width:100%;height:100%;object-fit:contain;object-position:center;background:color-mix(in oklch,var(--surface) 94%,white 6%)}
+  .feat-cap .mono-lbl{display:block;margin-bottom:10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .feat-cap h3{font-family:var(--font-body);font-weight:600;font-size:16px;line-height:1.3;margin:0 0 8px;letter-spacing:-.005em;color:var(--fg)}
+  .feat-cap p{font-size:14px;line-height:1.7;color:var(--muted);margin:0;max-width:42ch}
+
+  .qa{margin:0;padding:0}
+  .qa-item{padding:18px 0;border-top:1px solid var(--border)}
+  .qa-item:last-child{border-bottom:1px solid var(--border)}
+  .qa-item dt,.qa-item dd{margin:0;display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start}
+  .qa-item dt{font-family:var(--font-body);font-weight:600;font-size:15px;line-height:1.5;color:var(--fg)}
+  .qa-item dd{margin-top:8px;font-size:14px;line-height:1.7;color:var(--muted)}
+  .qa-item .mark{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-top:3px}
+  .qa-item dd .mark{color:var(--fg)}
+
+  @media(max-width:980px){
+    .feat.feature-focus{grid-template-columns:1fr}
+  }
+  @media(max-width:760px){
+    .meta-strip{grid-template-columns:1fr}
+    .meta-strip .cell{border-right:none;border-bottom:1px solid var(--border);padding:12px 0}
+    .meta-strip .cell:last-child{border-bottom:none}
+    .feat,.feat.reverse{grid-template-columns:1fr;direction:ltr}
+  }
+
+  .next-link{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--fg);padding:clamp(28px,4vw,48px) 0;margin-top:48px}
+  .next-link .lbl{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+  .next-link a{font-family:var(--font-display);font-size:clamp(28px,4vw,52px);font-style:italic;line-height:1;display:inline-flex;align-items:center;gap:14px;transition:gap .3s}
+  .next-link a:hover{gap:24px}
+
+  footer.foot{padding:40px 0;border-top:1px solid var(--border);color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    main.flip-in{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap row">
+    <a class="back" href="portfolio.html"><span class="arrow">←</span><span>返回作品集</span></a>
+    <span class="num">No. 01 / 干饭情报局 · 2025</span>
+  </div>
+</header>
+
+<main class="flip-in" id="top">
+
+  <section class="hero-p wrap">
+    <h1 class="p-title">干饭情报局</h1>
+    <p class="p-en">FOOD INTELLIGENCE BUREAU · NO. 01 / 2025</p>
+    <p class="p-lede reveal">围绕日常吃饭场景做的轻社交内容站 — 让 "今天吃啥" 变成可分享、可复看的小情报。</p>
+
+    <dl class="meta-strip">
+      <div class="cell"><dt>TIME</dt><dd>2025</dd></div>
+      <div class="cell"><dt>ROLE</dt><dd>全栈开发 · 前端 · 后端 · 部署</dd></div>
+      <div class="cell"><dt>SCOPE</dt><dd>校园点评系统 · 已上线</dd></div>
+    </dl>
+  </section>
+
+  <section class="block wrap">
+    <header class="s-head reveal"><h2>项目介绍</h2><span class="s-num">§ 01 / INTRO</span></header>
+    <p class="p-body reveal">干饭情报局是一套面向校园食堂场景的菜品点评系统，围绕学生选餐和菜品反馈需求展开。系统支持学生注册登录、菜品筛选搜索、热门榜单与避坑榜单、菜品详情、评分评论、图片上传和收藏管理；管理员可以维护菜品信息并管理评论内容。项目采用 Vue 3 + TypeScript + Vite 构建前端，FastAPI + SQLAlchemy + SQLite 实现后端接口与数据存储，并通过 JWT 完成权限控制，最终部署至腾讯云服务器上线运行。</p>
+  </section>
+
+  <section class="block wrap">
+    <header class="s-head reveal"><h2>技术栈</h2><span class="s-num">§ 02 / STACK</span></header>
+    <ul class="stack reveal">
+      <li>Vue 3</li><li>TypeScript</li><li>Vite</li>
+      <li>FastAPI</li><li>SQLAlchemy</li><li>SQLite</li>
+      <li>JWT Auth</li><li>Pinia</li><li>Tailwind CSS</li>
+      <li>Tencent Cloud</li>
+    </ul>
+  </section>
+
+  <section class="block wrap">
+    <header class="s-head reveal"><h2>功能描述</h2><span class="s-num">§ 03 / FEATURES</span></header>
+    <ul class="features">
+      <li class="feat feature-focus reveal">
+        <figure class="feat-img has-shot">
+          <span class="ph-tag">FIG. 01</span>
+          <img src="project-1-feature-1-focus.gif" alt="菜品浏览功能演示 GIF" loading="lazy" />
+        </figure>
+        <div class="feat-cap">
+          <span class="mono-lbl">FEATURE 01</span>
+          <h3>菜品浏览</h3>
+          <p>支持按食堂、楼层、分类筛选菜品，查看菜品详情、热门榜单和避坑榜，帮助学生快速了解菜品信息。</p>
+        </div>
+      </li>
+      <li class="feat reverse feature-focus reveal">
+        <figure class="feat-img has-shot">
+          <span class="ph-tag">FIG. 02</span>
+          <img src="project-1-feature-2-focus.gif" alt="评价互动功能演示 GIF" loading="lazy" />
+        </figure>
+        <div class="feat-cap">
+          <span class="mono-lbl">FEATURE 02</span>
+          <h3>评价互动</h3>
+          <p>学生可以对菜品进行 1-5 分评分，发布文字评论和图片，为其他同学提供真实参考。</p>
+        </div>
+      </li>
+      <li class="feat feature-focus reveal">
+        <figure class="feat-img has-shot">
+          <span class="ph-tag">FIG. 03</span>
+          <img src="project-1-feature-3-focus.gif" alt="后台管理功能演示 GIF" loading="lazy" />
+        </figure>
+        <div class="feat-cap">
+          <span class="mono-lbl">FEATURE 03</span>
+          <h3>后台管理</h3>
+          <p>管理员可以上传、修改、上下架和删除菜品信息，并审核评论内容，维护系统信息的规范性。</p>
+        </div>
+      </li>
+      <li class="feat reverse feature-focus reveal">
+        <figure class="feat-img has-shot">
+          <span class="ph-tag">FIG. 04</span>
+          <img src="project-1-feature-4.png" alt="数据支撑功能截图" />
+        </figure>
+        <div class="feat-cap">
+          <span class="mono-lbl">FEATURE 04</span>
+          <h3>数据支撑</h3>
+          <p>系统沉淀学生评价与收藏数据，为食堂优化菜品和改进服务提供参考依据。</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="wrap">
+    <div class="next-link">
+      <span class="lbl">下一项目 No. 02</span>
+      <a href="project-2.html">Quantrix Chat <span>→</span></a>
+    </div>
+  </div>
+
+  <footer class="foot wrap">
+    <span>© 2025 — 2026 · 刘丽 / Liu Li</span>
+    <span>No. 01 / 干饭情报局</span>
+    <span><a href="portfolio.html">返回作品集 ↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
